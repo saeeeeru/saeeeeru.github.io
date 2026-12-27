@@ -2,11 +2,11 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { profile } from '../data/profile';
+import { pageTitle } from '../lib/seo';
 import { withBase } from '../lib/url';
 ---
 
-<Base title={`そのページはありません｜${profile.name}`} description="そのページはありません">
+<Base title={pageTitle('そのページはありません')} description="そのページはありません">
   <SiteHeader />
   <main id="content" class="wrap page-clip">
     <article class="sheet lost">

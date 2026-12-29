@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { profile, normalizePoint } from '../data/profile';
+import { homeTitle } from '../lib/seo';
 import { renderInline } from '../lib/inline';
 import { loadWriting } from '../lib/feeds';
 import { loadRepos, repoByName } from '../lib/repos';
@@ -72,7 +73,7 @@ const kanji = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '�
 const chapterTotal = kanji[chapters.length - 1] ?? String(chapters.length);
 ---
 
-<Base title={`大衆酒場 冴 ｜ ${profile.name}`} description={profile.description} path="/">
+<Base title={homeTitle()} description={profile.description} path="/">
   <div class="hashira" inert>
     <div class="in">
       <a class="ttl" href="#content">大衆酒場 冴</a>

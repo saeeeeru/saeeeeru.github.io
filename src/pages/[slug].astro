@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { formatDay } from '../lib/format';
+import { pageTitle } from '../lib/seo';
 import { withBase } from '../lib/url';
 
 export async function getStaticPaths() {
@@ -16,7 +17,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const title = `${project.data.title}｜大衆酒場 冴`;
+const title = pageTitle(project.data.title);
 ---
 
 <Base title={title} description={project.data.summary} path={`/${project.id}/`}>

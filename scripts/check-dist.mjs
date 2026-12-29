@@ -28,6 +28,34 @@ if (missing.length > 0) {
 }
 
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const homeTitle = '大衆酒場 冴 ｜ 山室 冴 / Analytics Engineer @ LayerX';
+const metadataNeedles = [
+  `<title>${homeTitle}</title>`,
+  `<meta property="og:title" content="${homeTitle}">`,
+  `<meta property="og:site_name" content="大衆酒場 冴">`,
+  `<meta name="twitter:title" content="${homeTitle}">`,
+  '"@type":"WebSite"',
+  '"name":"大衆酒場 冴"',
+  '"@type":"Person"',
+];
+const missingMetadata = metadataNeedles.filter((needle) => !home.includes(needle));
+if (missingMetadata.length > 0) {
+  console.error('Home page is missing expected search metadata:\n' + missingMetadata.map((item) => `  ${item}`).join('\n'));
+  process.exit(1);
+}
+
+const lost = fs.readFileSync(path.join(root, '404.html'), 'utf8');
+if (!lost.includes('<title>そのページはありません｜大衆酒場 冴</title>')) {
+  console.error('404 page title is not using the site name pattern');
+  process.exit(1);
+}
+
+const project = fs.readFileSync(path.join(root, 'dtc-tensorflow/index.html'), 'utf8');
+if (!project.includes('<title>Deep Temporal Clustering の実装｜大衆酒場 冴</title>')) {
+  console.error('Project page title is not using the site name pattern');
+  process.exit(1);
+}
+
 const needles = [
   'さえない / Yamamuro Saeru',
   'サッカー狂のアナリティクスエンジニア',

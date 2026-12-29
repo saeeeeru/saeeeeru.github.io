@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { profile } from '../data/profile';
+import { personName, siteName } from '../lib/seo';
 import { absoluteUrl, isPreview, withBase } from '../lib/url';
 
 interface Props {
@@ -13,22 +14,40 @@ const { title, description = profile.description, path = Astro.url.pathname } = 
 const canonical = absoluteUrl(path, Astro.site);
 const image = absoluteUrl(profile.image, Astro.site);
 const ogImage = absoluteUrl('/og.png', Astro.site);
+const siteUrl = absoluteUrl('/', Astro.site);
 const sameAs = profile.social.filter((item) => item.href.startsWith('http')).map((item) => item.href);
+const personId = `${profile.site}/#person`;
+const websiteId = `${profile.site}/#website`;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Yamamuro Saeru',
-  alternateName: ['さえない', profile.name],
-  url: profile.site,
-  image,
-  jobTitle: profile.jobTitle,
-  email: 'saeeeeru29@gmail.com',
-  worksFor: {
-    '@type': 'Organization',
-    name: profile.now.org,
-    url: profile.now.orgUrl,
-  },
-  sameAs,
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      name: siteName,
+      alternateName: [profile.name, personName, 'さえない'],
+      url: siteUrl,
+      description: profile.description,
+      inLanguage: 'ja',
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: 'Yamamuro Saeru',
+      alternateName: ['さえない', profile.name, personName, '山室冴'],
+      url: profile.site,
+      image,
+      jobTitle: profile.jobTitle,
+      email: 'saeeeeru29@gmail.com',
+      worksFor: {
+        '@type': 'Organization',
+        name: profile.now.org,
+        url: profile.now.orgUrl,
+      },
+      sameAs,
+    },
+  ],
 };
 ---
 
@@ -44,6 +63,7 @@ const jsonLd = {
     <link rel="icon" type="image/png" sizes="32x32" href={withBase('/favicon-32x32.png')} />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <meta name="theme-color" content="#F1E9D2" />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

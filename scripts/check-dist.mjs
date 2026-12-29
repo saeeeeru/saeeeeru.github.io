@@ -28,7 +28,7 @@ if (missing.length > 0) {
 }
 
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const homeTitle = '山室 冴（アナリティクスエンジニア）｜大衆酒場 冴';
+const homeTitle = '大衆酒場 冴 ｜ 山室 冴 / Analytics Engineer @ LayerX';
 const metadataNeedles = [
   `<title>${homeTitle}</title>`,
   `<meta property="og:title" content="${homeTitle}">`,

@@ -1,5 +1,3 @@
-import { profile } from '../data/profile';
-
 /** Visible site identity used in headings, titles, and search metadata. */
 export const siteName = '大衆酒場 冴';
 
@@ -7,7 +5,7 @@ export const siteName = '大衆酒場 冴';
 export const personName = '山室 冴';
 
 export function homeTitle(): string {
-  return `${personName}（${profile.jobTitle}）｜${siteName}`;
+  return '大衆酒場 冴 ｜ 山室 冴 / Analytics Engineer @ LayerX';
 }
 
 export function pageTitle(title: string): string {
